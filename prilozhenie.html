@@ -100,9 +100,7 @@
 .ap-inst b{display:block;font-weight:800;color:#2B2420;margin-bottom:8px} .ap-inst p{font-size:14px;line-height:1.6;color:#6E635B;margin:0}
 #instBtn[hidden],#instOk[hidden]{display:none}
 .ap-ok{margin-bottom:18px;padding:14px 18px;border-radius:14px;background:#F5F0EC;font-weight:700;color:#2B2420}
-.is-app header,.is-app #menu,.is-app #overlay,.is-app .ap-web,.is-app footer,.is-app .fixed.z-40{display:none!important}
-.is-app .ap-hero>div{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:calc(24px + env(safe-area-inset-top,0px))}
-.is-app .ap-act{grid-template-columns:minmax(0,1fr)}
+.is-app .ap-web{display:none!important}
 @media (max-width:767px){.ap-act,.ap-inst{grid-template-columns:minmax(0,1fr)}.ap-pks{grid-template-columns:repeat(2,minmax(0,1fr))}.ap-calc{padding:18px}.ap-tot a{width:100%}}
 </style>
 <section class="bg-soft ap-hero"><div class="wrap pt-9 md:pt-14 pb-9 md:pb-14">
@@ -132,7 +130,7 @@
 <script>
 (function(){
   var st=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
-  if(st){document.documentElement.classList.add('is-app');document.querySelectorAll('[data-app]').forEach(function(e){e.textContent=e.getAttribute('data-app');});}
+  if(st){document.documentElement.classList.add('is-app');}
   var b=document.getElementById('instBtn'),ok=document.getElementById('instOk'),d=null;
   window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();d=e;b.hidden=false;});
   b.addEventListener('click',function(){if(!d)return;d.prompt();d.userChoice.then(function(){d=null;b.hidden=true;});});

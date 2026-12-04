@@ -1,6 +1,6 @@
 /* OKREMONT: офлайн-режим приложения. Версия кэша = VER из build.py */
 "use strict";
-var VER = "2612050300";
+var VER = "2612050330";
 var CACHE = "okr-" + VER;
 var APP = "/prilozhenie.html";
 var CORE = [
